@@ -8,7 +8,8 @@ import logoLight from '../../assets/svgs/LogoLight.svg';
 interface NavbarProps {
   onNavigateToProjects?: () => void;
   onNavigateToHome?: () => void;
-  activeView?: 'hero' | 'projects' | 'project-detail';
+  onNavigateToContact?: () => void;
+  activeView?: 'hero' | 'projects' | 'project-detail' | 'contact';
 }
 
 function ThemeToggle() {
@@ -79,7 +80,12 @@ function ThemeToggle() {
   );
 }
 
-export function Navbar({ onNavigateToProjects, onNavigateToHome, activeView = 'hero' }: NavbarProps) {
+export function Navbar({
+  onNavigateToProjects,
+  onNavigateToHome,
+  onNavigateToContact,
+  activeView = 'hero',
+}: NavbarProps) {
   const { theme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -117,12 +123,17 @@ export function Navbar({ onNavigateToProjects, onNavigateToHome, activeView = 'h
                 Projects
               </button>
 
-              <a
-                href="#contact"
-                className="rounded-lg px-3.5 py-2 font-sans text-base font-semibold text-text-secondary transition-colors hover:text-text-primary"
+              <button
+                type="button"
+                onClick={onNavigateToContact}
+                className={`rounded-lg px-3.5 py-2 font-sans text-base font-semibold transition-colors cursor-pointer bg-transparent border-0 ${
+                  activeView === 'contact'
+                    ? 'text-primary-400 font-bold'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
               >
                 Get in touch
-              </a>
+              </button>
             </nav>
 
             {/* Theme Toggle Pill Switch */}
@@ -248,13 +259,20 @@ export function Navbar({ onNavigateToProjects, onNavigateToHome, activeView = 'h
                     Projects
                   </button>
 
-                  <a
-                    href="#contact"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-left font-sans text-2xl font-medium tracking-tight text-text-primary underline decoration-1 underline-offset-8 hover:text-primary-300 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onNavigateToContact?.();
+                    }}
+                    className={`text-left font-sans text-2xl font-medium tracking-tight underline decoration-1 underline-offset-8 transition-colors cursor-pointer bg-transparent border-0 p-0 ${
+                      activeView === 'contact'
+                        ? 'text-primary-400 font-bold'
+                        : 'text-text-primary hover:text-primary-300'
+                    }`}
                   >
                     Get in touch
-                  </a>
+                  </button>
                 </nav>
               </BlueprintFrame>
             </div>
