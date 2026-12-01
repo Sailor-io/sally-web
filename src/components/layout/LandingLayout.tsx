@@ -6,9 +6,10 @@ import { Footer } from './Footer';
 
 interface LandingLayoutProps {
   children: React.ReactNode;
-  activeView?: 'hero' | 'projects' | 'project-detail';
+  activeView?: 'hero' | 'projects' | 'project-detail' | 'contact';
   onNavigateToProjects?: () => void;
   onNavigateToHome?: () => void;
+  onNavigateToContact?: () => void;
 }
 
 export function LandingLayout({
@@ -16,6 +17,7 @@ export function LandingLayout({
   activeView = 'hero',
   onNavigateToProjects,
   onNavigateToHome,
+  onNavigateToContact,
 }: LandingLayoutProps) {
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-bg text-text-primary transition-colors duration-300">
@@ -30,6 +32,7 @@ export function LandingLayout({
         activeView={activeView}
         onNavigateToProjects={onNavigateToProjects}
         onNavigateToHome={onNavigateToHome}
+        onNavigateToContact={onNavigateToContact}
       />
 
       {/* Main Content Viewport */}

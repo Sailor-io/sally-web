@@ -3,9 +3,13 @@ import { CapabilityTabs } from './CapabilityTabs';
 
 interface HeroContentProps {
   onNavigateToProjects?: () => void;
+  onNavigateToContact?: () => void;
 }
 
-export function HeroMainContent({ onNavigateToProjects }: HeroContentProps) {
+export function HeroMainContent({
+  onNavigateToProjects,
+  onNavigateToContact,
+}: HeroContentProps) {
   return (
     <div className="w-full">
       {/* Hero Headline & Actions */}
@@ -18,12 +22,13 @@ export function HeroMainContent({ onNavigateToProjects }: HeroContentProps) {
         </p>
 
         <div className="mt-6 sm:mt-8 flex flex-row items-center gap-3 sm:gap-4">
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-lg bg-secondary-300 px-5 sm:px-7 py-3 sm:py-3.5 font-sans text-sm sm:text-base font-semibold text-gray-800 shadow-sm transition-all hover:brightness-105 active:scale-[0.98]"
+          <button
+            type="button"
+            onClick={onNavigateToContact}
+            className="inline-flex items-center justify-center rounded-lg bg-secondary-300 px-5 sm:px-7 py-3 sm:py-3.5 font-sans text-sm sm:text-base font-semibold text-gray-800 shadow-sm transition-all hover:brightness-105 active:scale-[0.98] cursor-pointer"
           >
             Get in touch
-          </a>
+          </button>
           <button
             type="button"
             onClick={onNavigateToProjects}
@@ -39,11 +44,17 @@ export function HeroMainContent({ onNavigateToProjects }: HeroContentProps) {
   );
 }
 
-export function HeroContent({ onNavigateToProjects }: HeroContentProps) {
+export function HeroContent({
+  onNavigateToProjects,
+  onNavigateToContact,
+}: HeroContentProps) {
   return (
     <div className="mx-auto w-full max-w-300 px-6 lg:px-12 pt-2 sm:pt-4 pb-12 sm:pb-16">
       <AnnouncementTicker />
-      <HeroMainContent onNavigateToProjects={onNavigateToProjects} />
+      <HeroMainContent
+        onNavigateToProjects={onNavigateToProjects}
+        onNavigateToContact={onNavigateToContact}
+      />
     </div>
   );
 }

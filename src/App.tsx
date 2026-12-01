@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThemeProvider } from './context/ThemeProvider';
 import { LandingLayout } from './components/layout/LandingLayout';
@@ -9,24 +9,59 @@ import {
   ProjectsBottomContent,
   ProjectDetailPage,
 } from './components/projects';
+import { ContactPage } from './components/contact';
 import { getProjectById } from './data/projectsData';
 
-export function App() {
-  const [activeView, setActiveView] = useState<'hero' | 'projects' | 'project-detail'>('hero');
-  const [selectedProjectId, setSelectedProjectId] = useState<string>('kroma');
+type ActiveView = 'hero' | 'projects' | 'project-detail' | 'contact';
 
-  const currentProject = getProjectById(selectedProjectId) || getProjectById('kroma')!;
+function getInitialViewFromHash(): ActiveView {
+  if (typeof window === 'undefined') return 'hero';
+  if (window.location.hash === '#contact') return 'contact';
+  if (window.location.hash === '#projects') return 'projects';
+  return 'hero';
+}
+
+export function App() {
+  const [activeView, setActiveView] = useState<ActiveView>(getInitialViewFromHash);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('errandlr');
+
+  const currentProject = getProjectById(selectedProjectId) || getProjectById('errandlr')!;
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(getInitialViewFromHash());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const syncHash = (hash: string) => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = hash ? `${window.location.pathname}${hash}` : window.location.pathname;
+    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+      window.history.pushState(null, '', nextUrl);
+    }
+  };
 
   const handleNavigateToProjects = () => {
     if (activeView === 'projects') return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncHash('#projects');
     setActiveView('projects');
   };
 
   const handleNavigateToHome = () => {
     if (activeView === 'hero') return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncHash('');
     setActiveView('hero');
+  };
+
+  const handleNavigateToContact = () => {
+    if (activeView === 'contact') return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncHash('#contact');
+    setActiveView('contact');
   };
 
   const handleSelectProject = (projectId: string) => {
@@ -41,9 +76,16 @@ export function App() {
         activeView={activeView}
         onNavigateToProjects={handleNavigateToProjects}
         onNavigateToHome={handleNavigateToHome}
+        onNavigateToContact={handleNavigateToContact}
       >
         <AnimatePresence mode="wait">
-          {activeView === 'project-detail' && currentProject ? (
+          {activeView === 'contact' ? (
+            <ContactPage
+              key="contact-page"
+              onNavigateToHome={handleNavigateToHome}
+              onNavigateToProjects={handleNavigateToProjects}
+            />
+          ) : activeView === 'project-detail' && currentProject ? (
             <motion.div
               key={`detail-${currentProject.id}`}
               initial={{ opacity: 0, y: 12 }}
@@ -96,7 +138,10 @@ export function App() {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full"
                   >
-                    <HeroMainContent onNavigateToProjects={handleNavigateToProjects} />
+                    <HeroMainContent
+                      onNavigateToProjects={handleNavigateToProjects}
+                      onNavigateToContact={handleNavigateToContact}
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
