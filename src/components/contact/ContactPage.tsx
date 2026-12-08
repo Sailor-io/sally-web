@@ -503,12 +503,9 @@ export function ContactPage({
                   {!emailJSConfigured && (
                     <div className="rounded-lg border border-dashed border-primary-300/60 bg-primary-300/10 px-4 py-3 text-xs sm:text-sm text-text-secondary">
                       <span className="font-mono font-semibold text-primary-400 dark:text-primary-200">
-                        Setup note:
+                        Warning:
                       </span>{' '}
-                      Add <code className="font-mono text-xs">VITE_EMAILJS_SERVICE_ID</code>,{' '}
-                      <code className="font-mono text-xs">VITE_EMAILJS_TEMPLATE_ID</code>, and{' '}
-                      <code className="font-mono text-xs">VITE_EMAILJS_PUBLIC_KEY</code> in{' '}
-                      <code className="font-mono text-xs">.env.local</code> and restart the dev server to enable live EmailJS delivery.
+                      This form is not available at the moment. Please use the other methods to contact us
                     </div>
                   )}
 
