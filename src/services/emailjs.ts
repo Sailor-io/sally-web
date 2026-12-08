@@ -18,7 +18,7 @@ export interface EmailSendResult {
 }
 
 export const CONTACT_EMAIL =
-  (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'hello@sally.studio';
+  (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'sailoriolimited@gmail.com';
 
 interface EmailJSConfig {
   serviceId: string;
